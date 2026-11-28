@@ -1,0 +1,25 @@
+Glass UI Kit 1.0.0 - install
+
+Reusable liquid-glass in-game UI kit for ScriptHookVDotNet mods
+
+REQUIREMENTS (GTA V Legacy, story mode)
+  - ScriptHookV matching your game build
+  - ScriptHookVDotNet 3 3.7.0 nightly (built against nightly.188)
+  - Python 3 with Pillow and numpy, and the Windows fonts Segoe UI Variable and Segoe Fluent Icons to generate the texture kit
+
+INSTALL
+  1. Right-click the zip > Properties > Unblock, then extract it.
+  2. Copy the "scripts" folder into your GTA V folder (next to GTA5.exe). It adds:
+     GlassUIKit/GlassUI.cs
+     GlassUIKit/GlassGame.cs
+     GlassUIKit/make_assets.py
+  3. Start story mode.
+
+CONTROLS
+  (none: the mod starts on its own)
+
+UNINSTALL
+  Delete the files above (plus the .log / state files the mod created next to them).
+
+Never use script mods in GTA Online.
+Docs, source and bug reports: https://github.com/martzloffeyden-hub/GTA-GLASS-UI

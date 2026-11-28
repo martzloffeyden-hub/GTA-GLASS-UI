@@ -1,0 +1,55 @@
+{
+  "name": "Glass UI Kit",
+  "repo": "GTA-GLASS-UI",
+  "assembly": "GlassUIKit",
+  "category": "workshop",
+  "tagline": "Reusable liquid-glass in-game UI kit for ScriptHookVDotNet mods",
+  "summary": "A developer kit for drawing a polished glass interface in GTA V story mode: a widget painter and text layout engine built on textured sprites, an in-game backend for ScriptHookVDotNet, an asset generator that builds the textures on your machine, and an offline renderer to preview screens as PNG.",
+  "highlights": [
+    "Panels, cards, pills, chips, badges, progress bars and key hints as 9-slice and 3-slice textured sprites",
+    "Exact text layout (measure, wrap, ellipsis) from generated glyph textures drawn above the game HUD",
+    "Backend interface: the same widget code runs in game and in an offline GDI+ preview",
+    "Stays inside ScriptHookV limits: 64 instances per texture per frame, no texture unloading",
+    "Textures are generated locally from Windows fonts, never redistributed",
+    "Reduced transparency and global fade for accessibility and animation"
+  ],
+  "how_it_works": "Glass calls ISpriteBackend.Draw(path, x, y, w, h, tint) in virtual units (720 high). GameBackend draws each sprite with ScriptHookVDotNet CustomSprite, snapped to the real pixel grid; the BitmapBackend in tools/GlassDemo.cs draws the same sprites on a GDI+ bitmap. tools/make_assets.py renders the kit (glass tiles from signed-distance fields, icons and glyph sets from Segoe fonts, and the metrics files that the layout engine reads).",
+  "controls": [],
+  "requirements": [
+    { "name": "ScriptHookVDotNet 3", "version": "3.7.0 nightly (built against nightly.188)", "required": true },
+    { "name": "Python 3 with Pillow and numpy, and the Windows fonts Segoe UI Variable and Segoe Fluent Icons", "version": "to generate the texture kit", "required": true }
+  ],
+  "config": [],
+  "bus": { "publishes": [], "reads": [] },
+  "tests": { "count": 16, "bench": "tests/GlassTests.cs", "what": "Layout engine: measure, linear scaling, no-break spaces, ellipsis, wrapping, per-frame instance budget, widget widths, icons present (2 pure checks run without the generated kit)." },
+  "stats": { "cs_lines": 503, "source_files": 3 },
+  "status": { "level": "loaded", "evidence": "The kit runs inside Backup Dispatch, whose game log (BackupDispatch.log, 2026-11-10 to 2026-11-15) shows five dispatches with the glass interface and no errors; the kit itself has no log of its own." },
+  "compat": { "legacy": "supported", "enhanced_compile": "ok", "enhanced_runtime": "untested" },
+  "player_safety": "",
+  "limitations": [
+    "No pre-built texture kit: it must be generated on Windows with the Segoe fonts",
+    "Draw order is call order; no layering or hit-testing API",
+    "Fixed glyph set (Latin with accents and common symbols)",
+    "Texture-based text costs draw calls; the 64-per-texture budget skips long runs of identical letters"
+  ],
+  "roadmap": [
+    "A pre-generated icon-only kit that does not depend on Windows fonts",
+    "Optional hit-testing helpers"
+  ],
+  "history": [
+    { "date": "2026-11-13", "event": "Glass UI project created with the dispatch mod as the first user" },
+    { "date": "2026-11-14", "event": "Kit build report: 71 checks, previews rendered (shared bench with the dispatch mod)" }
+  ],
+  "human_contributions": [
+    "The project owner asked for a polished 'liquid glass' look for the in-game interfaces of several mods and for it to be shared by all of them",
+    "The project owner required that no Microsoft-font glyph PNG is committed, hence the generator run on each user's machine",
+    "The project owner asked for an accessibility option (reduced transparency) and a reduced-motion path in the mods that use it"
+  ],
+  "source_matched": "No installed DLL of its own (a source library): the sources are the kit folder of the Glass UI project, identical to the copy compiled into the installed Backup Dispatch (SHA-256 37B0E651... build)",
+  "excluded": [
+    "nexus/ (GTA Asset Nexus, built with another AI tool, not published)",
+    "dispatch/: published separately as GTA-BACKUP-DISPATCH and used as the reference example instead of a second copy",
+    "Generated PNG textures (rasterised from Microsoft fonts), previews, compiled outputs, backups, installer and rollback scripts",
+    "The project's offline preview programs (they render the dispatch and Nexus screens); a generic GlassDemo replaces them"
+  ]
+}

@@ -1,0 +1,6 @@
+{ "name": "Glass UI Kit", "version": "1.0.0",
+  "assemblies": [ { "name": "GlassUIKit", "target": "library", "sources": ["src/*.cs"], "refs": ["ScriptHookVDotNet3.dll"] } ],
+  "tests": [ { "name": "GlassTests", "sources": ["src/GlassUI.cs", "tests/GlassTests.cs"] } ],
+  "script_types": [],
+  "package": { "GlassUIKit/GlassUI.cs": "src/GlassUI.cs", "GlassUIKit/GlassGame.cs": "src/GlassGame.cs", "GlassUIKit/make_assets.py": "tools/make_assets.py" },
+  "runtime_files": [] }
