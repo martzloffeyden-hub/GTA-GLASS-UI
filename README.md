@@ -42,7 +42,7 @@
 | ScriptHookVDotNet 3 | 3.7.0 nightly (built against nightly.188) | [link](https://github.com/scripthookvdotnet/scripthookvdotnet-nightly/releases) |
 | Python 3 with Pillow and numpy, and the Windows fonts Segoe UI Variable and Segoe Fluent Icons | to generate the texture kit |  |
 
-**2. [Download Glass UI Kit](https://github.com/martzloffeyden-hub/GTA-GLASS-UI/releases/latest)** (`GTA-GLASS-UI-v1.0.0.zip`), right-click the zip → *Properties* → *Unblock*, then copy its `scripts` folder into your GTA V folder. It adds:
+**2. [Download Glass UI Kit](https://github.com/martzloffeyden-hub/GTA-GLASS-UI/releases/latest)** (`GTA-GLASS-UI-v1.0.0.zip`), right-click the zip → *Properties* → *Unblock*, then extract it anywhere. It contains:
 
 ```
 GlassUIKit/GlassUI.cs
@@ -50,9 +50,7 @@ GlassUIKit/GlassGame.cs
 GlassUIKit/make_assets.py
 ```
 
-**3. Play.** Load story mode: the mod starts on its own.
-
-Uninstall: delete those files (or run `scripts\uninstall.ps1 -GameDir "<GTA V>"` from a clone, which moves them aside). Your existing `.ini` is never overwritten by `scripts\install.ps1`.
+**3. Use it** as described in [How it works](#how-it-works) and [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 > [!WARNING]
 > Single-player only. Never load script mods in GTA Online.

@@ -9,11 +9,11 @@ REQUIREMENTS (GTA V Legacy, story mode)
 
 INSTALL
   1. Right-click the zip > Properties > Unblock, then extract it.
-  2. Copy the "scripts" folder into your GTA V folder (next to GTA5.exe). It adds:
+  2. It contains:
      GlassUIKit/GlassUI.cs
      GlassUIKit/GlassGame.cs
      GlassUIKit/make_assets.py
-  3. Start story mode.
+  3. See the README for how to use it.
 
 CONTROLS
   (none: the mod starts on its own)
